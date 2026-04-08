@@ -1,0 +1,24 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Новости на сайте{% endblock %}
+
+{% block content %}
+  <div class="features">
+    <h1>Новости на сайте</h1>
+    {% if news %}
+    {% for article in news %}
+      <div class="feature">
+        <h2>{{ article.title }}</h2>
+        <p>{{ article.anons }}</p>
+        <a href="{% url 'news_detail' article.pk %}" class="btn btn-warning">Читать детальнее</a>
+        <p>{{ article.full_text }}</p>
+        <p><small>{{ article.date }}</small></p>
+      </div>
+    {% endfor %}
+    {% else %}
+      <p>Нет новостей для отображения.</p>
+    {% endif %}
+
+ 
+  </div>
+{% endblock %}
